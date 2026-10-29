@@ -1,10 +1,12 @@
-#include "wapix.h"
+int __main_void(void) __attribute__((__weak__));
 
-#define WASM_PAGE_SIZE (0x10000L)
+extern int __main_argc_argv(int argc, char **argv) __attribute__((__weak__)) {
+    (void)argc;
+    (void)argv;
+    return __main_void();
+}
 
-int __main_argc_argv(int argc, char *argv[]);
-
-int main(int argc, char *argv[], char *envp[])
+int __main(int argc, char *argv[], char *envp[])
 {
     (void)envp;
     return __main_argc_argv(argc, argv);
