@@ -158,9 +158,21 @@ obj/%.lo: $(srcdir)/%.S
 obj/%.lo: $(srcdir)/%.c $(GENH) $(IMPH)
 	$(CC_CMD)
 
+ifeq ($(ARCH),wasm)
+
+lib/libc.so: $(LOBJS) lib/crt1-reactor.o
+	$(CC) $(CFLAGS_ALL) $(LDFLAGS_ALL) \
+		-nostdlib -shared -fPIC \
+		-Wl,--entry=_initialize \
+		-o $@ lib/crt1-reactor.o $(LOBJS) $(LIBCC)
+
+else
+
 lib/libc.so: $(LOBJS) $(LDSO_OBJS)
 	$(CC) $(CFLAGS_ALL) $(LDFLAGS_ALL) -nostdlib -shared \
 	-Wl,-e,_dlstart -o $@ $(LOBJS) $(LDSO_OBJS) $(LIBCC)
+
+endif
 
 lib/libc.a: $(AOBJS)
 	rm -f $@

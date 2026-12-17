@@ -9,14 +9,6 @@ __get_tls_base:
 	global.get __tls_base
 	end_function
 
-# The runtime expects to be able to set __tls_base as part of it's clone setup.
-.globl __set_tls_base
-__set_tls_base:
-	.functype __set_tls_base(i32) -> ()
-	local.get 0
-	global.set __tls_base
-	end_function
-
 .globl _Clone
 _Clone:
 	# int _Clone(fn, stack, flags, arg, ptid, tls, ctid);
